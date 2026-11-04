@@ -1,0 +1,81 @@
+#cloud-config
+users:
+  - name: ubuntu
+    groups: [sudo]
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ${jsonencode(ssh_public_key)}
+ssh_pwauth: false
+# bootstrap sets the server FQDN; without this cloud-init would reset it to the metadata hostname on every boot.
+preserve_hostname: true
+disable_root: true
+bootcmd:
+  - |
+    exec >/dev/ttyS0 2>&1
+    echo "=== NETOLOGY-DIAG early $(date -u +%FT%TZ) ==="
+    echo "--- firewall ---"
+    iptables -S 2>/dev/null | head -20
+    nft list ruleset 2>/dev/null | head -20
+    ufw status 2>/dev/null
+    # Keep 22 only until a real login on 2222 is verified; both stay operator-only in SG.
+    if [ ! -f /root/netology-ssh-migrated ]; then
+      printf 'Port 22\nPort 2222\n' > /etc/ssh/sshd_config.d/10-netology-port.conf
+    fi
+    /usr/sbin/sshd -t && systemctl try-restart ssh.service || true
+    echo "=== NETOLOGY-DIAG early end ==="
+    setsid /bin/bash -c '
+      sleep 45
+      # A separate serial port keeps network evidence visible when installer output fills COM1.
+      exec >/dev/ttyS1 2>&1
+      echo "=== NETOLOGY-DIAG late $(date -u +%FT%TZ) ==="
+      cloud-init status --long 2>&1 | head -6
+      echo "--- listeners ---"
+      ss -lntp
+      echo "--- ssh units ---"
+      systemctl is-active ssh.socket ssh.service
+      echo "--- bootstrap processes ---"
+      ps -eo pid,ppid,stat,etime,args | grep -E "netology-bootstrap|cloud-init status|apt-get|install.sh" | head -20
+      tail -20 /root/netology-bootstrap.log 2>/dev/null
+      echo "--- net ---"
+      ip -4 addr show eth0 | grep inet
+      ip route
+      echo "--- outbound 25: Yandex MX expected open, Google expected blocked, Postbox relay expected open ---"
+      timeout 8 bash -c "</dev/tcp/mx.yandex.ru/25" && echo "mx.yandex.ru:25 OK" || echo "mx.yandex.ru:25 FAILED"
+      timeout 8 bash -c "</dev/tcp/gmail-smtp-in.l.google.com/25" && echo "gmail:25 OK" || echo "gmail:25 blocked"
+      timeout 8 bash -c "</dev/tcp/postbox.cloud.yandex.net/587" && echo "postbox:587 OK" || echo "postbox:587 FAILED"
+      echo "--- tcpdump SYN watch 15 min ---"
+      for n in $(seq 1 60); do command -v tcpdump >/dev/null 2>&1 && break; sleep 5; done
+      echo "--- tcpdump READY $(date -u +%FT%TZ) ---"
+      timeout 900 tcpdump -nn -l -i eth0 -Q in "tcp[tcpflags] & tcp-syn != 0 and tcp[tcpflags] & tcp-ack == 0 and (dst port 22 or dst port 2222 or dst port 25 or dst port 80 or dst port 443 or dst port 1500)" 2>&1 | head -160
+      echo "=== NETOLOGY-DIAG late end ==="
+    ' </dev/null >/dev/null 2>&1 &
+    if [ ! -f /root/netology-bootstrap.complete ]; then
+      echo '${base64encode(bootstrap_script)}' | base64 -d > /root/netology-bootstrap.sh
+      chmod 700 /root/netology-bootstrap.sh
+      setsid /bin/bash -c 'set -o pipefail; /bin/bash /root/netology-bootstrap.sh 2>&1 | tee -a /root/netology-bootstrap.log > /dev/ttyS0' </dev/null >/dev/null 2>&1 &
+    fi
+write_files:
+  - path: /etc/systemd/system/netology-lab-poweroff.service
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Power off the Netology portal lab during build windows
+      [Service]
+      Type=oneshot
+      ExecStart=/usr/sbin/poweroff
+  - path: /etc/systemd/system/netology-lab-poweroff.timer
+    permissions: '0644'
+    content: |
+      [Unit]
+      Description=Limit each work window to four hours; keep enabled during review
+      [Timer]
+      OnBootSec=4h
+      AccuracySec=1min
+      Unit=netology-lab-poweroff.service
+      [Install]
+      WantedBy=timers.target
+runcmd:
+  - [systemctl, daemon-reload]
+  - [systemctl, enable, --now, netology-lab-poweroff.timer]

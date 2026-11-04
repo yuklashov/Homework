@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="448" viewBox="0 0 1000 448" role="img" aria-label="Учебный пример: эндпоинт метрик Docker">
+<title>Учебный пример: эндпоинт метрик Docker</title>
+<rect width="1000" height="448" fill="#ffffff"/>
+<rect width="1000" height="40" fill="#dee1e6"/><rect x="80" y="8" width="840" height="24" rx="12" fill="#fff"/><text x="100" y="25" fill="#202124" font-family="Arial, sans-serif" font-size="13" text-anchor="start" xml:space="preserve">127.0.0.1:9323/metrics</text><circle cx="18" cy="20" r="6" fill="#ff5f56"/><circle cx="36" cy="20" r="6" fill="#ffbd2e"/><circle cx="54" cy="20" r="6" fill="#27c93f"/>
+<text x="14" y="64" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP builder_builds_failed_total Number of failed image builds</text>
+<text x="14" y="81" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE builder_builds_failed_total counter</text>
+<text x="14" y="98" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">builder_builds_failed_total{reason=&quot;build_canceled&quot;} 0</text>
+<text x="14" y="115" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP engine_daemon_container_actions_seconds The number of seconds it takes to process each container action</text>
+<text x="14" y="132" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE engine_daemon_container_actions_seconds histogram</text>
+<text x="14" y="149" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_container_actions_seconds_count{action=&quot;start&quot;} 1</text>
+<text x="14" y="166" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP engine_daemon_container_states_containers The count of containers in various states</text>
+<text x="14" y="183" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE engine_daemon_container_states_containers gauge</text>
+<text x="14" y="200" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_container_states_containers{state=&quot;paused&quot;} 0</text>
+<text x="14" y="217" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_container_states_containers{state=&quot;running&quot;} 1</text>
+<text x="14" y="234" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_container_states_containers{state=&quot;stopped&quot;} 0</text>
+<text x="14" y="251" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP engine_daemon_engine_cpus_cpus The number of cpus that the host system of the engine has</text>
+<text x="14" y="268" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE engine_daemon_engine_cpus_cpus gauge</text>
+<text x="14" y="285" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_engine_cpus_cpus 2</text>
+<text x="14" y="302" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP engine_daemon_engine_memory_bytes The number of bytes of memory that the host system of the engine has</text>
+<text x="14" y="319" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE engine_daemon_engine_memory_bytes gauge</text>
+<text x="14" y="336" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_engine_memory_bytes 2.07800832e+09</text>
+<text x="14" y="353" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># HELP engine_daemon_events_total The number of events logged</text>
+<text x="14" y="370" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve"># TYPE engine_daemon_events_total counter</text>
+<text x="14" y="387" fill="#202124" font-family="Menlo, Consolas, 'DejaVu Sans Mono', monospace" font-size="12" text-anchor="start" xml:space="preserve">engine_daemon_events_total 4</text>
+<rect x="0" y="414" width="1000" height="34" fill="#b00020"/>
+<text x="500.0" y="436" fill="#fff" font-family="Arial, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" xml:space="preserve">Учебный пример — не реальный запуск. Нарисовано по конфигурации из src/</text>
+</svg>

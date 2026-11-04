@@ -1,0 +1,35 @@
+# Site-specific Fail2ban overrides, including a filter verified on a real panel failure.
+[sshd]
+enabled = true
+port = 2222
+backend = systemd
+maxretry = 5
+findtime = 10m
+bantime = 1h
+
+[ispmanager-auth]
+enabled = true
+filter = ispmanager-auth
+port = 1500
+backend = auto
+logpath = /usr/local/mgr5/var/ispmgr.log
+ignoreip = 127.0.0.1/8 ::1 10.130.0.28
+maxretry = 5
+findtime = 10m
+bantime = 1h
+
+[exim-isp]
+enabled = true
+port = 25,465,587
+maxretry = 5
+findtime = 10m
+bantime = 1h
+
+[dovecot]
+enabled = true
+port = 110,143,993,995
+backend = auto
+logpath = /var/log/mail.log
+maxretry = 5
+findtime = 10m
+bantime = 1h

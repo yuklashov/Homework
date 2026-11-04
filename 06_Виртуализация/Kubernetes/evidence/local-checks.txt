@@ -1,0 +1,18 @@
+# Локальные проверки — 2026-11-03 08:32 MSK, Claude, Python 3.14.3. Кластера нет: только разбор YAML.
+# Docker Hub (HTTP API тегов): redis:6.0.13 — 200, bitnamilegacy/redis:6.0.13 — 200, bitnami/redis:6.0.13 — 404, nginx:1.27-alpine — 200.
+[OK] redis.yaml: образ redis:6.0.13
+[OK] redis.yaml: нет REDIS_PASSWORD
+[OK] redis.yaml: селекторы Deployment/Service совпадают с метками пода
+[OK] redis.yaml: Service 6379 → containerPort
+[OK] redis-bitnami.yaml: образ bitnamilegacy/redis:6.0.13
+[OK] redis-bitnami.yaml: нет REDIS_PASSWORD
+[OK] redis-bitnami.yaml: ALLOW_EMPTY_PASSWORD=yes
+[OK] redis-bitnami.yaml: селекторы Deployment/Service совпадают с метками пода
+[OK] redis-bitnami.yaml: Service 6379 → containerPort
+[OK] nginx.yaml: конфиг из условия
+[OK] nginx.yaml: Deployment подключает ConfigMap
+[OK] nginx.yaml: subPath default.conf в conf.d
+[OK] nginx.yaml: Service выбирает поды nginx
+[OK] nginx.yaml: Ingress /test Prefix → nginx-service:80
+[OK] nginx.yaml: имена как на снимке
+ИТОГ: все проверки пройдены

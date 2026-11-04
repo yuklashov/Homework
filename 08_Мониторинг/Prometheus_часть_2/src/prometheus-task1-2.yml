@@ -1,0 +1,18 @@
+# /etc/prometheus/prometheus.yml для заданий 1–2 — Netology 9.5, Юклашов Александр
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        # Alertmanager появляется в задании 2; до этого Prometheus только пишет в журнал, что он недоступен
+        - targets: ["localhost:9093"]
+
+rule_files:
+  - "netology-test.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090", "localhost:9100"]

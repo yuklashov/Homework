@@ -1,0 +1,20 @@
+# /etc/prometheus/alertmanager.yml — Netology 9.5, Юклашов Александр
+global:
+  resolve_timeout: 5m
+
+route:
+  group_by: ["alertname"]
+  group_wait: 30s
+  group_interval: 5m
+  repeat_interval: 1h
+  receiver: "netology-team"
+
+receivers:
+  # Для самопроверки достаточно увидеть оповещение в веб-интерфейсе Alertmanager.
+  # Почта как в лекции добавляется блоком email_configs; пароль SMTP в Git не хранить.
+  - name: "netology-team"
+
+inhibit_rules:
+  - source_matchers: ['severity="critical"']
+    target_matchers: ['severity="warning"']
+    equal: ["alertname", "instance"]

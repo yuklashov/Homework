@@ -1,0 +1,4 @@
+# Локальная проверка режимов — 2026-11-03 17:16 MSK, Claude, macOS (chmod тот же POSIX). Группы student1/2 не создавались: проверяется строка прав.
+chmod 755 → drwxr-xr-x
+chmod 774 → drwxrwxr--
+chmod 707 → drwx---rwx

@@ -1,0 +1,17 @@
+# /etc/prometheus/prometheus.yml — Netology 9.4, Юклашов Александр
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: []
+
+rule_files: []
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      # Задание 3: к собственному эндпоинту Prometheus добавлен Node Exporter
+      - targets: ["localhost:9090", "localhost:9100"]

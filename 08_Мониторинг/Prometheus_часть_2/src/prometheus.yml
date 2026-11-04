@@ -1,0 +1,22 @@
+# /etc/prometheus/prometheus.yml итоговый (задание 3) — Netology 9.5, Юклашов Александр
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["localhost:9093"]
+
+rule_files:
+  - "netology-test.yml"
+
+scrape_configs:
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090", "localhost:9100"]
+
+  # Задание 3: встроенный экспортёр метрик Docker Engine
+  - job_name: "docker"
+    static_configs:
+      - targets: ["localhost:9323"]

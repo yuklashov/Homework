@@ -1,0 +1,30 @@
+[
+  {
+    "file": "lvm-before-2025.png",
+    "source_docx": "Домашнее задание к занятию \"Дисковые системы\" 6 задание.docx",
+    "source_entry": "word/media/image1.png",
+    "sha256": "4918c8c6d1753ddbc39b4441d51bc6e0b67647a7c9caffd5b3470e81c540a78c",
+    "kind": "historical screenshot; not a 2026 run"
+  },
+  {
+    "file": "lvm-after-2025.png",
+    "source_docx": "Домашнее задание к занятию \"Дисковые системы\" 6 задание.docx",
+    "source_entry": "word/media/image2.png",
+    "sha256": "b3962cb69195781c2a057b5e2149f7fd363e414628bbf26c11a9e7040e57845b",
+    "kind": "historical screenshot; not a 2026 run"
+  },
+  {
+    "file": "raid1-2025.png",
+    "source_docx": "Домашнее задание к занятию \"Дисковые системы\".docx",
+    "source_entry": "word/media/image1.png",
+    "sha256": "9f9d4fb4abaf444e2d6f8b938ea9842599cd877f5371f068692ec9a655d19869",
+    "kind": "historical screenshot; not a 2026 run"
+  },
+  {
+    "file": "partitions-2025.png",
+    "source_docx": "Домашнее задание к занятию \"Дисковые системы\".docx",
+    "source_entry": "word/media/image2.png",
+    "sha256": "1f66323ae016b2dc8dfb04c7013fbd6764a9bde758d5cbcfc95f87540ad73439",
+    "kind": "historical screenshot; not a 2026 run"
+  }
+]

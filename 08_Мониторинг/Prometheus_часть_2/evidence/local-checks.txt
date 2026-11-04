@@ -1,0 +1,33 @@
+# Локальные проверки — 2026-11-03 06:17 MSK, Claude, macOS 26.6.2, Python 3.14.3
+# Сервисы не запускались: проверяется только код и согласованность. promtool/amtool локально нет — их проверки встроены в скрипты для стенда.
+[OK] bash -n add-alert-rule.sh
+[OK] bash -n enable-docker-metrics.sh
+[OK] bash -n install-alertmanager.sh
+[OK] netology-test.yml: группа netology-test, InstanceDown, up == 0, for 1m
+[OK] netology-test.yml: severity critical и аннотации
+[OK] prometheus-task1-2.yml: rule_files = netology-test.yml
+[OK] prometheus-task1-2.yml: Alertmanager localhost:9093
+[OK] prometheus-task1-2.yml: prometheus + node exporter
+[OK] prometheus.yml: rule_files = netology-test.yml
+[OK] prometheus.yml: Alertmanager localhost:9093
+[OK] prometheus.yml: prometheus + node exporter
+[OK] prometheus.yml: задание docker → localhost:9323
+[OK] prometheus-task1-2.yml: без docker (иначе лишний InstanceDown в задании 1)
+[OK] alertmanager.yml: маршрут на существующий получатель
+[OK] alertmanager.yml: нет паролей/SMTP-секретов
+[OK] daemon.json: metrics-addr 127.0.0.1:9323
+[OK] alertmanager.service: User=prometheus, конфиг и storage из скрипта
+[OK] alertmanager.service: Description с ФИО
+[OK] дашборд 4*: есть метрики Docker и сервера — 7 панелей
+[OK] дашборд 4*: метрики Docker есть на учебном эндпоинте — engine_daemon_container_actions_seconds_count, engine_daemon_container_states_containers, engine_daemon_engine_cpus_cpus, engine_daemon_engine_memory_bytes
+[OK] 01-prometheus-alert-pending.svg: есть подпись «Учебный пример»
+[OK] 02-prometheus-alert-firing.svg: есть подпись «Учебный пример»
+[OK] 03-alertmanager-alert.svg: есть подпись «Учебный пример»
+[OK] 04-docker-metrics-endpoint.svg: есть подпись «Учебный пример»
+[OK] 05-prometheus-targets.svg: есть подпись «Учебный пример»
+[OK] 01: PENDING, Pending (1)
+[OK] 02: FIRING, Firing (1)
+[OK] 03: InstanceDown в Alertmanager
+[OK] 05: три эндпоинта UP, включая 9323
+[OK] install-alertmanager.sh: SHA256 из официального sha256sums.txt
+ИТОГ: все проверки пройдены

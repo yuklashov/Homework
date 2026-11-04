@@ -1,0 +1,36 @@
+# Вариант задания 2 ближе к исходному файлу: образ Bitnami.
+# Bitnami без пароля запускается только с ALLOW_EMPTY_PASSWORD=yes.
+# Docker Hub, проверено 03.11.2026: bitnami/redis:6.0.13 — 404, bitnamilegacy/redis:6.0.13 — есть.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: redis
+spec:
+  selector:
+    matchLabels:
+      app: redis
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: redis
+    spec:
+      containers:
+        - name: master
+          image: bitnamilegacy/redis:6.0.13
+          env:
+            - name: ALLOW_EMPTY_PASSWORD
+              value: "yes"
+          ports:
+            - containerPort: 6379
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: redis-service
+spec:
+  selector:
+    app: redis
+  ports:
+    - port: 6379
+      targetPort: 6379

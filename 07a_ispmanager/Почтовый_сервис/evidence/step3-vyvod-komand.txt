@@ -1,0 +1,51 @@
+Стенд netology-mail-lab, 28.10.2026 11:57 МСК — реальный вывод команд по инструкции курса
+
+$ exim4 -bt user2@yuklashov-lab.ru
+user2@yuklashov-lab.ru -> |/usr/local/mgr5/sbin/responder -f /var/www/www-root/data/email/yuklashov-lab.ru/user2/.responder.db -m /var/www/www-root/data/email/yuklashov-lab.ru/user2/.responder.msg
+  transport = address_pipe
+user2@yuklashov-lab.ru
+    <-- user2@yuklashov-lab.ru
+  router = procmail, transport = dovecot_deliver_pipe
+
+$ exim4 -bp
+(очередь пуста: 0)
+
+$ grep -Ei "defer|delay" /var/log/exim4/mainlog | wc -l
+0
+
+
+--- заголовки письма в папке Reports
+Return-path: <user1@yuklashov-lab.ru>
+Received: from localhost ([127.0.0.1] helo=mail.yuklashov-lab.ru)
+Date: Wed, 28 Oct 2026 08:52:58 +0000
+To: user2@yuklashov-lab.ru
+From: user1@yuklashov-lab.ru
+Subject: Monthly report October
+Message-Id: <20261028085258.074256@mail.yuklashov-lab.ru>
+
+--- spamc -R (SpamAssassin)
+0.4/5.0
+Spam detection software, running on the system "mail.yuklashov-lab.ru",
+has NOT identified this incoming email as spam.  The original
+message has been attached to this so you can view it or label
+similar future email.  If you have any questions, see
+the administrator of that system for details.
+
+Content preview:  Отчёт за октябрь во вложении. Тест
+   фильтра reports. 
+
+Content analysis details:   (0.4 points, 5.0 required)
+
+
+--- антивирус: письмо с EICAR (повторный тест после запуска clamd)
+rejected after DATA: Rejected: this message contains virus (Eicar-Test-Signature)
+
+--- журнал доставки (фрагмент /var/log/exim4/mainlog)
+2026-10-28 08:52:59 1xLzP1-000JJj-3S <= user1@yuklashov-lab.ru H=localhost (mail.yuklashov-lab.ru) [127.0.0.1] P=esmtpsa A=auth_login S=674 id=20261028085258.074256@mail.yuklashov-lab.ru fro
+2026-10-28 08:52:59 1xLzP1-000JJj-3S => user2 <user2@yuklashov-lab.ru> R=procmail T=dovecot_deliver_pipe
+2026-10-28 08:52:59 1xLzP1-000JKW-K7 <= promo@yuklashov-lab.ru H=localhost (mail.yuklashov-lab.ru) [127.0.0.1] P=esmtpsa A=auth_login S=655 id=20261028085259.074305@mail.yuklashov-lab.ru fro
+2026-10-28 08:52:59 1xLzP1-000JJj-3S => |/usr/local/mgr5/sbin/responder -f /var/www/www-root/data/email/yuklashov-lab.ru/user2/.responder.db -m /var/www/www-root/data/email/yuklashov-lab.ru/
+2026-10-28 08:52:59 1xLzP1-000JJj-3S Completed
+2026-10-28 08:52:59 1xLzP1-000JKW-K7 => user2 <user2@yuklashov-lab.ru> R=procmail T=dovecot_deliver_pipe
+2026-10-28 08:53:00 1xLzP1-000JKW-K7 => |/usr/local/mgr5/sbin/responder -f /var/www/www-root/data/email/yuklashov-lab.ru/user2/.responder.db -m /var/www/www-root/data/email/yuklashov-lab.ru/
+2026-10-28 08:53:00 1xLzP1-000JKW-K7 Completed

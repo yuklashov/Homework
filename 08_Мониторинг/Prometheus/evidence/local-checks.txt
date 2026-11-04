@@ -1,0 +1,25 @@
+# Локальные проверки — 2026-11-02 14:50 MSK, Claude, macOS 26.6.2, Python 3.14.3
+# Сервисы не запускались: проверяется только код и согласованность.
+[OK] bash -n connect-node-exporter.sh
+[OK] bash -n install-node-exporter.sh
+[OK] bash -n install-prometheus.sh
+[OK] prometheus.yml: YAML разобран
+[OK] prometheus.yml: таргеты 9090 и 9100 в одном массиве — ['localhost:9090', 'localhost:9100']
+[OK] grafana-datasource.yml: тип prometheus, url :9090
+[OK] prometheus.service: секции Unit/Service/Install
+[OK] prometheus.service: Description по условию
+[OK] prometheus.service: User=prometheus
+[OK] 01-systemctl-status-prometheus.svg: Description совпадает с unit-файлом
+[OK] node-exporter.service: секции Unit/Service/Install
+[OK] node-exporter.service: Description по условию
+[OK] node-exporter.service: User=prometheus
+[OK] 02-systemctl-status-node-exporter.svg: Description совпадает с unit-файлом
+[OK] 01-systemctl-status-prometheus.svg: есть подпись «Учебный пример»
+[OK] 02-systemctl-status-node-exporter.svg: есть подпись «Учебный пример»
+[OK] 03-status-configuration.svg: есть подпись «Учебный пример»
+[OK] 04-status-targets.svg: есть подпись «Учебный пример»
+[OK] 03: оба таргета на картинке конфигурации
+[OK] 04: два эндпоинта UP
+[OK] install-prometheus.sh: SHA256 из официального sha256sums.txt
+[OK] install-node-exporter.sh: SHA256 из официального sha256sums.txt
+ИТОГ: все проверки пройдены

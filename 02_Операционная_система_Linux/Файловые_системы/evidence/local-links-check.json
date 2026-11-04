@@ -1,0 +1,14 @@
+{
+  "checked_on": "2026-10-27",
+  "platform": "Darwin",
+  "scope": "local temporary files only; no Linux VM, XFS or Btrfs run",
+  "results": {
+    "copy_is_separate_inode": true,
+    "hard_link_is_same_inode": true,
+    "hard_link_count_is_two": true,
+    "symbolic_link_has_own_inode": true,
+    "symbolic_link_resolves_to_directory": true,
+    "copy_unchanged_after_original_edit": true,
+    "file_blocks_directory_same_name": true
+  }
+}

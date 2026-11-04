@@ -1,0 +1,7 @@
+Codex, 2026-10-27. Local document checks only.
+Original DOCX and Git index unchanged.
+Archive PNG SHA256 matches manifest.
+All local links resolve.
+4 bash blocks pass bash -n; embedded Python example compiles.
+JSON ledgers valid. local_completed=true; new_linux_run=false; submitted=false.
+No package installation, repository change, Linux run, or VM use.

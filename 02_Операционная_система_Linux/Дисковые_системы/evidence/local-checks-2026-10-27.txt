@@ -1,0 +1,6 @@
+Local document checks by Codex, 2026-10-27. These are not Linux lab results.
+Original DOCX files and Homework Git index unchanged
+4 archive images match manifest SHA256
+All report local Markdown links resolve
+3 bash blocks pass syntax-only bash -n; Linux operations not executed
+Ledger JSON valid; no official acceptance, submission, or new run claimed

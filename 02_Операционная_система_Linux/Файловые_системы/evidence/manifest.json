@@ -1,0 +1,37 @@
+[
+  {
+    "file": "xfs-after-2025.png",
+    "source_docx": "Домашнее задание к занятию «Файловые системы».docx",
+    "source_entry": "word/media/image1.png",
+    "sha256": "369ab09244f04edfd8c2542f06613efc2f60d0602015415a91f61b7e5116890b",
+    "kind": "historical screenshot, not a new Linux run"
+  },
+  {
+    "file": "file-after-2025.png",
+    "source_docx": "Домашнее задание к занятию «Файловые системы».docx",
+    "source_entry": "word/media/image2.png",
+    "sha256": "b9a1072a88d8d3b8d8a9ebb65f995caa0a65f47032d24d0d4d21014ac7751160",
+    "kind": "historical screenshot, not a new Linux run"
+  },
+  {
+    "file": "xfs-before-2025.png",
+    "source_docx": "Домашнее задание к занятию «Файловые системы».docx",
+    "source_entry": "word/media/image3.png",
+    "sha256": "1bed6453b4c2430ca9a4cf9431ea43c43729b1234954c3d18b0d9dc942145878",
+    "kind": "historical screenshot, not a new Linux run"
+  },
+  {
+    "file": "btrfs-2025.png",
+    "source_docx": "Домашнее задание к занятию «Файловые системы».docx",
+    "source_entry": "word/media/image4.png",
+    "sha256": "d589ec17837026a9c5f91e94de1b7d6741206db4a8f0a8745d275d46638f6df3",
+    "kind": "historical screenshot, not a new Linux run"
+  },
+  {
+    "file": "links-2025.png",
+    "source_docx": "Домашнее задание к занятию «Файловые системы».docx",
+    "source_entry": "word/media/image5.png",
+    "sha256": "33bb8f981e57b34e40deff7e2184bd18a1ee88f5d33b9e10a2fe14f6c63899d5",
+    "kind": "historical screenshot, not a new Linux run"
+  }
+]

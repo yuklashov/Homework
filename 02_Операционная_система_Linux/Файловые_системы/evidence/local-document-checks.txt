@@ -1,0 +1,7 @@
+Codex, 2026-10-27. Local document verification only.
+Original DOCX and Git index unchanged.
+5 images match SHA256 manifest.
+All local Markdown links resolve.
+5 bash blocks passed syntax-only check; Linux disk commands not executed.
+Local links example passed on Darwin; see local-links-check.json.
+JSON ledgers parsed. No submission or new Linux run claimed.
