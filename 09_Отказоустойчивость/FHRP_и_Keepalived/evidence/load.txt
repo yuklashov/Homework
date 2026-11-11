@@ -1,0 +1,89 @@
+=== 08.11.2026 Задание 3*: vrrp_track_file, приоритет = 150 - 20*LA1 ===
+--- 13:20:50
+node1  LA1=0.10  file=0     prio=150  VIP <== MASTER
+node2  LA1=0.00  file=0     prio=150  
+node3  LA1=0.00  file=0     prio=150  
+
+=== Фаза 1: нагрузка на node1 (stress-ng --cpu 2, 150 с) ===
+--- 13:21:11
+node1  LA1=0.81  file=-12   prio=138  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:21:31
+node1  LA1=1.15  file=-12   prio=138  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:21:52
+node1  LA1=1.39  file=-12   prio=138  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:22:12
+node1  LA1=1.57  file=-29   prio=121  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:22:33
+node1  LA1=1.69  file=-29   prio=121  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:22:53
+node1  LA1=1.78  file=-29   prio=121  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:23:13
+node1  LA1=1.84  file=-36   prio=114  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:23:34
+node1  LA1=1.44  file=-36   prio=114  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+--- 13:23:54
+node1  LA1=0.95  file=-36   prio=114  
+node2  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node3  LA1=0.00  file=0     prio=150  
+node1: journalctl -u keepalived (последние 3)
+(VI_LOAD) Entering BACKUP STATE
+(VI_LOAD) Changing effective priority from 138 to 121
+(VI_LOAD) Changing effective priority from 121 to 114
+
+=== Фаза 2: нагрузка на node2 (stress-ng --cpu 2, 150 с) ===
+--- 13:24:15
+node1  LA1=0.74  file=-19   prio=131  
+node2  LA1=0.57  file=-3    prio=147  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:24:36
+node1  LA1=0.53  file=-19   prio=131  
+node2  LA1=0.97  file=-3    prio=147  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:24:56
+node1  LA1=0.38  file=-19   prio=131  
+node2  LA1=1.27  file=-3    prio=147  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:25:17
+node1  LA1=0.27  file=-7    prio=143  
+node2  LA1=1.52  file=-26   prio=124  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:25:37
+node1  LA1=0.19  file=-7    prio=143  
+node2  LA1=1.66  file=-26   prio=124  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:25:57
+node1  LA1=0.14  file=-7    prio=143  
+node2  LA1=1.75  file=-26   prio=124  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:26:18
+node1  LA1=0.09  file=-2    prio=148  
+node2  LA1=1.83  file=-35   prio=115  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:26:38
+node1  LA1=0.06  file=-2    prio=148  
+node2  LA1=1.43  file=-35   prio=115  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+--- 13:26:59
+node1  LA1=0.04  file=-2    prio=148  
+node2  LA1=1.02  file=-35   prio=115  
+node3  LA1=0.00  file=0     prio=150  VIP <== MASTER
+node2: journalctl -u keepalived (последние 3)
+(VI_LOAD) Entering BACKUP STATE
+(VI_LOAD) Changing effective priority from 147 to 124
+(VI_LOAD) Changing effective priority from 124 to 115

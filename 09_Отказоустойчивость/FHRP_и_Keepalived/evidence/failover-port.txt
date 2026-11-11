@@ -1,0 +1,32 @@
+=== 08.11.2026 13:08:41 исходное состояние ===
+node1$ ip -br -4 a show eth0
+eth0             UP             192.168.104.1/24 metric 200 192.168.104.250/24 
+node2$ ip -br -4 a show eth0
+eth0             UP             192.168.104.3/24 metric 200 
+node3$ curl -s http://192.168.104.250/
+<h1>lima-sflt-node1</h1>
+
+node1$ sudo systemctl stop nginx
+=== 13:08:50 через 8 с ===
+node1$ ip -br -4 a show eth0
+eth0             UP             192.168.104.1/24 metric 200 
+node2$ ip -br -4 a show eth0
+eth0             UP             192.168.104.3/24 metric 200 192.168.104.250/24 
+node3$ curl -s http://192.168.104.250/
+<h1>lima-sflt-node2</h1>
+node1$ journalctl -u keepalived -n 3 -o cat
+Script `check_web` now returning 1
+VRRP_Script(check_web) failed (exited with status 1)
+(VI_1) Entering FAULT STATE
+node2$ journalctl -u keepalived -n 2 -o cat
+(VI_1) Entering BACKUP STATE
+(VI_1) Entering MASTER STATE
+
+node1$ sudo systemctl start nginx
+=== 13:08:58 после восстановления ===
+node1$ ip -br -4 a show eth0
+eth0             UP             192.168.104.1/24 metric 200 192.168.104.250/24 
+node2$ ip -br -4 a show eth0
+eth0             UP             192.168.104.3/24 metric 200 
+node3$ curl -s http://192.168.104.250/
+<h1>lima-sflt-node1</h1>

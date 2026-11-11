@@ -1,0 +1,5 @@
+Проверка check_web.sh — 2026-11-08 12:00 MSK, Darwin arm64, bash 3.2.57(1)-release
+1. порт открыт, index.html есть ожидался 0, получен 0  OK  
+2. порт открыт, index.html удалён ожидался 2, получен 2  OK  check_web: нет файла /var/folders/vl/5k6f2n_967vbqtw4pm6c_3vw0000gp/T/tmp.xLGYD2MSz8/index.html
+3. веб-сервер остановлен ожидался 1, получен 1  OK  check_web: порт 127.0.0.1:18080 недоступен
+Итог: 3 из 3

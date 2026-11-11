@@ -1,0 +1,33 @@
+! Задание 1. Схема hsrp_advanced.pkt из лекции, Packet Tracer 9.0, 08.11.2026.
+! Исходное состояние (show standby brief):
+!   Router1 (hostname Router0): Gi0/0 grp 0 pri 105 P Active,  Gi0/1 grp 1 pri 50  Standby
+!   Router2 (hostname Router1): Gi0/0 grp 0 pri 100 P Standby, Gi0/1 grp 1 pri 100 P Active
+! Группа 0 уже отслеживает Gi0/1 (105/100, декремент 10). Для группы 1 делаем так же:
+! активный маршрутизатор получает приоритет на 5 выше, оба отслеживают Gi0/0 и имеют preempt.
+! Packet Tracer не принимает явный декремент (standby 1 track Gi0/0 60 -> Invalid input),
+! поэтому разница приоритетов должна быть меньше стандартных 10.
+
+! ---- Router2 (активный в группе 1) ----
+enable
+configure terminal
+interface GigabitEthernet0/1
+ standby 1 priority 105
+ standby 1 track GigabitEthernet0/0
+end
+write memory
+
+! ---- Router1 (резервный в группе 1) ----
+enable
+configure terminal
+interface GigabitEthernet0/1
+ standby 1 priority 100
+ standby 1 preempt
+ standby 1 track GigabitEthernet0/0
+end
+write memory
+
+! ---- Проверка ----
+! Удалён кабель Router2 Gi0/0 — Switch0. Router2 в группе 1: 105 - 10 = 95 < 100.
+! Router1: %HSRP-6-STATECHANGE: GigabitEthernet0/1 Grp 1 state Standby -> Active
+! show standby brief на Router1: Gig0/0 grp 0 105 P Active, Gig0/1 grp 1 100 P Active.
+! PC0: ping 192.168.1.50 — 3 из 4 (первый запрос — ARP), повтор 4 из 4.
