@@ -1,0 +1,57 @@
+=== yc load-balancer network-load-balancer get ===
+id: enp2689isdkrg1mvph6u
+folder_id: b1g50bv2g6tsl1jcn75t
+created_at: "2026-12-09T12:33:32Z"
+name: sflt-web-nlb
+region_id: ru-central1
+status: ACTIVE
+type: EXTERNAL
+listeners:
+  - name: http-listener
+    address: 89.169.145.86
+    port: "80"
+    protocol: TCP
+    target_port: "80"
+    ip_version: IPV4
+attached_target_groups:
+  - target_group_id: enpg4sveepei8oh9as15
+    health_checks:
+      - name: http-80-check
+        interval: 5s
+        timeout: 2s
+        unhealthy_threshold: "2"
+        healthy_threshold: "2"
+        http_options:
+          port: "80"
+          path: /
+
+
+=== yc load-balancer network-load-balancer target-states ===
++----------------------+-------------+---------+
+|      SUBNET ID       |   ADDRESS   | STATUS  |
++----------------------+-------------+---------+
+| e9bk0bvu0jjo5ki70h19 | 10.128.0.29 | HEALTHY |
+| fl8muh1th6bj7bmnbhmm | 10.130.0.7  | HEALTHY |
++----------------------+-------------+---------+
+
+
+=== yc compute instance list ===
++----------------------+------------+---------------+---------+---------------+-------------+
+|          ID          |    NAME    |    ZONE ID    | STATUS  |  EXTERNAL IP  | INTERNAL IP |
++----------------------+------------+---------------+---------+---------------+-------------+
+| fhmsaeqp8241u3qunb6f | sflt-web-1 | ru-central1-a | RUNNING | 89.169.152.78 | 10.128.0.29 |
+| fv4unpbtgfa1unp8clfn | sflt-web-2 | ru-central1-d | RUNNING | 84.201.148.72 | 10.130.0.7  |
++----------------------+------------+---------------+---------+---------------+-------------+
+
+
+=== curl -sI http://89.169.145.86/ ===
+HTTP/1.1 200 OK
+Server: nginx/1.24.0 (Ubuntu)
+Date: Wed, 09 Dec 2026 12:34:49 GMT
+Content-Type: text/html
+Content-Length: 615
+Last-Modified: Wed, 09 Dec 2026 12:34:11 GMT
+Connection: keep-alive
+ETag: "6b194ac3-267"
+Accept-Ranges: bytes
+

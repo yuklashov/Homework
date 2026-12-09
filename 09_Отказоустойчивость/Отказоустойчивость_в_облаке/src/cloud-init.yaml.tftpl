@@ -1,0 +1,49 @@
+#cloud-config
+users:
+  - name: ubuntu
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+package_update: true
+packages:
+  - nginx
+
+write_files:
+  - path: /etc/systemd/system/netology-lab-poweroff.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Safety auto-poweroff for Netology lab VM
+
+      [Service]
+      Type=oneshot
+      ExecStart=/sbin/poweroff
+
+  - path: /etc/systemd/system/netology-lab-poweroff.timer
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Poweroff Netology lab VM 4 hours after boot
+
+      [Timer]
+      OnBootSec=4h
+      Unit=netology-lab-poweroff.service
+
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - systemctl daemon-reload
+  - systemctl enable --now netology-lab-poweroff.timer
+  - systemctl enable --now nginx
+  - |
+    {
+      echo "=== NETOLOGY-DIAG (${vm_name}) ==="
+      date -Is
+      systemctl is-active nginx || true
+      ss -tlnp | grep -E ':22|:80' || true
+      curl -sI http://127.0.0.1/ | head -n 5 || true
+    } > /dev/ttyS0
