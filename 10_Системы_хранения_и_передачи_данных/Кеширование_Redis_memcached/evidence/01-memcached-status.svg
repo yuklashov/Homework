@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="390" viewBox="0 0 880 390">
+  <rect width="880" height="390" rx="10" fill="#14181f"/>
+  <rect x="0" y="0" width="880" height="36" rx="10" fill="#212836"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="90" y="23" fill="#c9d1d9" font-family="Menlo, Monaco, Consolas, monospace" font-size="13">ubuntu@sysdb-lab: ~ — Задание 2: systemctl status memcached</text>
+  <rect x="595" y="7" width="270" height="22" rx="4" fill="#3a2a14" stroke="#d29922"/>
+  <text x="607" y="22" fill="#f2cc60" font-family="Menlo, Monaco, Consolas, monospace" font-size="11">Учебный пример (не реальный запуск)</text>
+
+  <g font-family="Menlo, Monaco, Consolas, monospace" font-size="13" fill="#e6edf3">
+    <text x="20" y="66"><tspan fill="#7ee787">ubuntu@sysdb-lab:~$</tspan> sudo systemctl status memcached --no-pager</text>
+    <text x="20" y="92"><tspan fill="#3fb950">●</tspan> memcached.service - memcached daemon</text>
+    <text x="36" y="114">Loaded: loaded (/usr/lib/systemd/system/memcached.service; enabled; preset: enabled)</text>
+    <text x="36" y="136">Active: <tspan fill="#3fb950" font-weight="bold">active (running)</tspan> since Mon 2026-12-14 21:40:02 MSK; 14s ago</text>
+    <text x="36" y="158">  Docs: man:memcached(1)</text>
+    <text x="36" y="180">Main PID: 2148 (memcached)</text>
+    <text x="36" y="202">  Tasks: 10 (limit: 2280)</text>
+    <text x="36" y="224"> Memory: 3.2M (peak: 3.5M)</text>
+    <text x="36" y="246">    CPU: 28ms</text>
+    <text x="36" y="268"> CGroup: /system.slice/memcached.service</text>
+    <text x="52" y="290">└─2148 /usr/bin/memcached -m 64 -p 11211 -u memcache -l 127.0.0.1 -P /var/run/memcached/memcached.pid</text>
+    <text x="20" y="324" fill="#8b949e">Dec 14 21:40:02 sysdb-lab systemd[1]: Started memcached.service - memcached daemon.</text>
+    <text x="20" y="366" fill="#d29922" font-size="12">Примечание: учебная иллюстрация ожидаемого вывода команды в Linux (самопроверка без создания VM).</text>
+  </g>
+</svg>
