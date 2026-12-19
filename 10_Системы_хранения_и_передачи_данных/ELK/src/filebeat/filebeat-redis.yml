@@ -1,0 +1,9 @@
+filebeat.inputs:
+  - type: log
+    enabled: true
+    paths:
+      - /var/log/redis-files/redis.log
+    tags: ["redis-filebeat"]
+
+output.logstash:
+  hosts: ["logstash:5044"]

@@ -1,0 +1,215 @@
+=== 1. Elasticsearch cluster health ===
+{
+  "cluster_name" : "sys62-elk-yuklashov-7491",
+  "status" : "yellow",
+  "timed_out" : false,
+  "number_of_nodes" : 1,
+  "number_of_data_nodes" : 1,
+  "active_primary_shards" : 12,
+  "active_shards" : 12,
+  "relocating_shards" : 0,
+  "initializing_shards" : 0,
+  "unassigned_shards" : 1,
+  "delayed_unassigned_shards" : 0,
+  "number_of_pending_tasks" : 0,
+  "number_of_in_flight_fetch" : 0,
+  "task_max_waiting_in_queue_millis" : 0,
+  "active_shards_percent_as_number" : 92.3076923076923
+}
+
+=== 2. Running containers ===
+NAMES                IMAGE                      STATUS                   PORTS
+elk-filebeat-redis   elastic/filebeat:7.17.28   Up About a minute        
+elk-redis            redis:7-alpine             Up About a minute        6379/tcp
+elk-filebeat-nginx   elastic/filebeat:7.17.28   Up About a minute        
+elk-logstash         logstash:7.17.28           Up About a minute        5044/tcp, 9600/tcp
+elk-nginx            nginx:1.27-alpine          Up 3 minutes             127.0.0.1:8080->80/tcp
+elk-kibana           kibana:7.17.28             Up 5 minutes             0.0.0.0:5601->5601/tcp, [::]:5601->5601/tcp
+elk-elasticsearch    elasticsearch:7.17.28      Up 6 minutes (healthy)   127.0.0.1:9200->9200/tcp, 9300/tcp
+
+=== 3. Elasticsearch indices ===
+health status index                        uuid                   pri rep docs.count docs.deleted store.size pri.store.size
+yellow open   nginx-filebeat-2026.12.19    f96tbHFnQxyDSqVT5Uo6QA   1   1         11            0       24kb           24kb
+green  open   nginx-logstash-2026.12.19    AhT2WosNQ8O3pKk7soR8-g   1   0          6            0     17.7kb         17.7kb
+green  open   redis-fb-logstash-2026.12.19 hoBNxjSmRlCqYD0tzaiYnA   1   0         17            0     48.4kb         48.4kb
+
+=== 4. Document counts per pipeline ===
+nginx-logstash-*: 6
+nginx-filebeat-*: 11
+redis-fb-logstash-*: 17
+
+=== 5. Sample document: nginx-logstash-* ===
+{
+  "took" : 1,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 6,
+      "relation" : "eq"
+    },
+    "max_score" : 1.0,
+    "hits" : [
+      {
+        "_index" : "nginx-logstash-2026.12.19",
+        "_type" : "_doc",
+        "_id" : "pXfZjqIB92K7bi7xNgc2",
+        "_score" : 1.0,
+        "_source" : {
+          "ident" : "-",
+          "message" : "172.18.0.1 - - [19/Dec/2026:15:08:48 +0000] \"GET /status HTTP/1.1\" 200 17 \"-\" \"Netology-ELK-Logstash-Test/1.0\"",
+          "agent" : "\"Netology-ELK-Logstash-Test/1.0\"",
+          "timestamp" : "19/Dec/2026:15:08:48 +0000",
+          "response" : 200,
+          "auth" : "-",
+          "@version" : "1",
+          "verb" : "GET",
+          "request" : "/status",
+          "referrer" : "\"-\"",
+          "@timestamp" : "2026-12-19T15:08:48.000Z",
+          "bytes" : 17,
+          "host" : "1c9df0126878",
+          "tags" : [
+            "nginx-logstash"
+          ],
+          "httpversion" : "1.1",
+          "path" : "/var/log/nginx-files/access.log",
+          "clientip" : "172.18.0.1",
+          "service_name" : "nginx",
+          "delivery_method" : "logstash"
+        }
+      }
+    ]
+  }
+}
+
+=== 6. Sample document: nginx-filebeat-* ===
+{
+  "took" : 38,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 5,
+      "relation" : "eq"
+    },
+    "max_score" : 2.0,
+    "hits" : [
+      {
+        "_index" : "nginx-filebeat-2026.12.19",
+        "_type" : "_doc",
+        "_id" : "rnfZjqIB92K7bi7x_wfJ",
+        "_score" : 2.0,
+        "_source" : {
+          "@timestamp" : "2026-12-19T15:09:40.190Z",
+          "service_name" : "nginx",
+          "delivery_method" : "filebeat",
+          "log" : {
+            "offset" : 684,
+            "file" : {
+              "path" : "/var/log/nginx-files/access.log"
+            }
+          },
+          "message" : "172.18.0.1 - - [19/Dec/2026:15:09:35 +0000] \"GET /via-filebeat HTTP/1.1\" 200 23 \"-\" \"Netology-ELK-Filebeat-Test/1.0\"",
+          "tags" : [
+            "nginx-filebeat"
+          ],
+          "input" : {
+            "type" : "log"
+          },
+          "ecs" : {
+            "version" : "1.12.0"
+          },
+          "host" : {
+            "name" : "b1c8f6b7de71"
+          },
+          "agent" : {
+            "name" : "b1c8f6b7de71",
+            "type" : "filebeat",
+            "version" : "7.17.28",
+            "hostname" : "b1c8f6b7de71",
+            "ephemeral_id" : "a135c2fc-86dd-4f4d-86de-1b6bbf940bd5",
+            "id" : "8d324922-3aaf-42d0-9780-fb9fc8a1676f"
+          }
+        }
+      }
+    ]
+  }
+}
+
+=== 7. Sample document: redis-fb-logstash-* ===
+{
+  "took" : 7,
+  "timed_out" : false,
+  "_shards" : {
+    "total" : 1,
+    "successful" : 1,
+    "skipped" : 0,
+    "failed" : 0
+  },
+  "hits" : {
+    "total" : {
+      "value" : 5,
+      "relation" : "eq"
+    },
+    "max_score" : 1.4859495,
+    "hits" : [
+      {
+        "_index" : "redis-fb-logstash-2026.12.19",
+        "_type" : "_doc",
+        "_id" : "wHfbjqIB92K7bi7xLAdS",
+        "_score" : 1.4859495,
+        "_source" : {
+          "log" : {
+            "file" : {
+              "path" : "/var/log/redis-files/redis.log"
+            },
+            "offset" : 1248
+          },
+          "input" : {
+            "type" : "log"
+          },
+          "message" : "1:M 19 Dec 2026 15:10:28.145 * Background saving terminated with success",
+          "host" : {
+            "name" : "8bd5e736756e"
+          },
+          "redis_pid" : 1,
+          "redis_timestamp" : "19 Dec 2026 15:10:28.145",
+          "redis_level_sym" : "*",
+          "agent" : {
+            "hostname" : "8bd5e736756e",
+            "name" : "8bd5e736756e",
+            "type" : "filebeat",
+            "version" : "7.17.28",
+            "ephemeral_id" : "366b0d34-2c7a-43ec-9e63-8ed885a69f1b",
+            "id" : "14291361-a071-401b-9c59-7e4d5b316504"
+          },
+          "redis_message" : "Background saving terminated with success",
+          "delivery_method" : "filebeat-logstash",
+          "redis_level" : "notice",
+          "service_name" : "redis",
+          "ecs" : {
+            "version" : "1.12.0"
+          },
+          "@version" : "1",
+          "redis_role" : "M",
+          "@timestamp" : "2026-12-19T15:10:32.980Z",
+          "tags" : [
+            "redis-filebeat",
+            "beats_input_codec_plain_applied"
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+#cloud-config
+users:
+  - name: ubuntu
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/sysctl.d/99-elk.conf
+    permissions: "0644"
+    content: |
+      vm.max_map_count=262144
+
+  - path: /etc/systemd/system/netology-lab-poweroff.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Safety auto-poweroff for Netology ELK lab VM
+
+      [Service]
+      Type=oneshot
+      ExecStart=/sbin/poweroff
+
+  - path: /etc/systemd/system/netology-lab-poweroff.timer
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Poweroff Netology ELK lab VM 4 hours after boot
+
+      [Timer]
+      OnBootSec=4h
+      Unit=netology-lab-poweroff.service
+
+      [Install]
+      WantedBy=timers.target
+
+bootcmd:
+  - sysctl -w vm.max_map_count=262144 || true
+
+runcmd:
+  - sysctl --system || true
+  - systemctl daemon-reload
+  - systemctl enable --now netology-lab-poweroff.timer
+  - |
+    {
+      echo "=== NETOLOGY-DIAG (${vm_name}) START ==="
+      date -Is
+      sysctl vm.max_map_count
+      systemctl is-active ssh || systemctl is-active sshd || true
+      ss -tlnp | grep -E ':22' || true
+      dpkg --configure -a || true
+      for i in 1 2 3; do
+        apt-get update && apt-get install -y docker.io docker-compose-v2 curl jq && break
+        sleep 5
+      done
+      systemctl enable --now docker
+      usermod -aG docker ubuntu || true
+      mkdir -p /srv/elk/logs/nginx /srv/elk/logs/redis
+      chown -R ubuntu:ubuntu /srv/elk
+      docker --version || true
+      docker compose version || true
+      echo "=== NETOLOGY-DIAG (${vm_name}) READY ==="
+    } 2>&1 | tee -a /root/netology-bootstrap.log > /dev/ttyS0
