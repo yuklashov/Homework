@@ -1,0 +1,7 @@
+yc_cloud_id    = "b1gxxxxxxxxxxxxxxxxx"
+yc_folder_id   = "b1gxxxxxxxxxxxxxxxxx"
+zones          = ["ru-central1-a", "ru-central1-d"]
+subnet_names   = ["default-ru-central1-a", "default-ru-central1-d"]
+network_name   = "default"
+operator_cidrs = ["203.0.113.10/32"]
+ssh_public_key = "ssh-ed25519 AAAA... user@host"

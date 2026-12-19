@@ -1,0 +1,9 @@
+[rabbitmq_cluster]
+rmq01 ansible_host=198.51.100.11 private_ip=10.128.0.10
+rmq02 ansible_host=198.51.100.12 private_ip=10.130.0.10
+# Можно добавить любое число дополнительных нод:
+# rmq03 ansible_host=198.51.100.13 private_ip=10.130.0.11
+
+[rabbitmq_cluster:vars]
+ansible_user=ubuntu
+ansible_python_interpreter=/usr/bin/python3

@@ -1,0 +1,273 @@
+=== TASK 2: producer.py & consumer.py ===
+$ python3 producer.py --host 89.169.140.84 --queue hello --message 'Hello Netology!'
+ [x] Sent 'Hello Netology!' to 89.169.140.84 queue='hello'
+
+$ python3 consumer.py --host 89.169.140.84 --queue hello --max-messages 1
+ [*] Waiting for messages on 89.169.140.84 queue='hello'. To exit press CTRL+C
+ [x] Received b'Hello Netology!' from 89.169.140.84 (queue='hello')
+
+=== TASK 4*: ansible-playbook rabbitmq-cluster.yml ===
+
+PLAY [Install and configure RabbitMQ HA cluster on any number of nodes] ********
+
+TASK [Gathering Facts] *********************************************************
+ok: [rmq01]
+ok: [rmq02]
+
+TASK [Set system hostname matching inventory name] *****************************
+ok: [rmq01]
+ok: [rmq02]
+
+TASK [Ensure all cluster nodes are present in /etc/hosts] **********************
+changed: [rmq01] => (item=rmq01)
+changed: [rmq02] => (item=rmq01)
+changed: [rmq01] => (item=rmq02)
+changed: [rmq02] => (item=rmq02)
+
+TASK [Install RabbitMQ server and curl] ****************************************
+ok: [rmq01]
+changed: [rmq02]
+
+TASK [Check current Erlang cookie] *********************************************
+ok: [rmq01]
+ok: [rmq02]
+
+TASK [Stop rabbitmq-server before replacing Erlang cookie] *********************
+changed: [rmq02]
+changed: [rmq01]
+
+TASK [Deploy shared Erlang cookie across all cluster nodes] ********************
+changed: [rmq02]
+changed: [rmq01]
+
+TASK [Start and enable rabbitmq-server] ****************************************
+changed: [rmq02]
+changed: [rmq01]
+
+TASK [Enable rabbitmq_management plugin] ***************************************
+changed: [rmq01]
+changed: [rmq02]
+
+TASK [Wait for RabbitMQ Management HTTP port 15672] ****************************
+ok: [rmq01]
+ok: [rmq02]
+
+TASK [Install rabbitmqadmin CLI from local management plugin] ******************
+ok: [rmq01]
+changed: [rmq02]
+
+TASK [Read current cluster status] *********************************************
+skipping: [rmq01]
+ok: [rmq02]
+
+TASK [Join cluster rabbit@rmq01] ***********************************************
+skipping: [rmq01]
+changed: [rmq02]
+
+TASK [Check existing RabbitMQ users] *******************************************
+ok: [rmq01]
+
+TASK [Create admin user if absent] *********************************************
+skipping: [rmq01]
+
+TASK [Grant administrator tag to admin user] ***********************************
+ok: [rmq01]
+
+TASK [Grant full vhost permissions to admin user] ******************************
+ok: [rmq01]
+
+TASK [Create HA policy ha-all for all queues] **********************************
+ok: [rmq01]
+
+PLAY RECAP *********************************************************************
+rmq01                      : ok=15   changed=5    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   
+rmq02                      : ok=13   changed=8    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+
+
+
+=== TASK 3: /etc/hosts, ping & rabbitmqctl cluster_status ===
+=== rmq01: /etc/hosts & ping rmq02 ===
+10.128.0.31 rmq01
+10.130.0.23 rmq02
+PING rmq02 (10.130.0.23) 56(84) bytes of data.
+64 bytes from rmq02 (10.130.0.23): icmp_seq=1 ttl=61 time=5.71 ms
+64 bytes from rmq02 (10.130.0.23): icmp_seq=2 ttl=61 time=5.04 ms
+
+--- rmq02 ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1002ms
+rtt min/avg/max/mdev = 5.042/5.377/5.713/0.335 ms
+
+=== rmq01: sudo rabbitmqctl cluster_status ===
+Cluster status of node rabbit@rmq01 ...
+[1mBasics[0m
+
+Cluster name: rabbit@rmq01
+Total CPU cores available cluster-wide: 4
+
+[1mDisk Nodes[0m
+
+rabbit@rmq01
+rabbit@rmq02
+
+[1mRunning Nodes[0m
+
+rabbit@rmq01
+rabbit@rmq02
+
+[1mVersions[0m
+
+rabbit@rmq01: RabbitMQ 3.12.1 on Erlang 25.3.2.8
+rabbit@rmq02: RabbitMQ 3.12.1 on Erlang 25.3.2.8
+
+[1mCPU Cores[0m
+
+Node: rabbit@rmq01, available CPU cores: 2
+Node: rabbit@rmq02, available CPU cores: 2
+
+[1mMaintenance status[0m
+
+Node: rabbit@rmq01, status: not under maintenance
+Node: rabbit@rmq02, status: not under maintenance
+
+[1mAlarms[0m
+
+(none)
+
+[1mNetwork Partitions[0m
+
+(none)
+
+[1mListeners[0m
+
+Node: rabbit@rmq01, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@rmq01, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@rmq01, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+Node: rabbit@rmq02, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@rmq02, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@rmq02, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+
+[1mFeature flags[0m
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled
+
+=== rmq02: sudo rabbitmqctl cluster_status ===
+Cluster status of node rabbit@rmq02 ...
+[1mBasics[0m
+
+Cluster name: rabbit@rmq02
+Total CPU cores available cluster-wide: 4
+
+[1mDisk Nodes[0m
+
+rabbit@rmq01
+rabbit@rmq02
+
+[1mRunning Nodes[0m
+
+rabbit@rmq01
+rabbit@rmq02
+
+[1mVersions[0m
+
+rabbit@rmq01: RabbitMQ 3.12.1 on Erlang 25.3.2.8
+rabbit@rmq02: RabbitMQ 3.12.1 on Erlang 25.3.2.8
+
+[1mCPU Cores[0m
+
+Node: rabbit@rmq01, available CPU cores: 2
+Node: rabbit@rmq02, available CPU cores: 2
+
+[1mMaintenance status[0m
+
+Node: rabbit@rmq01, status: not under maintenance
+Node: rabbit@rmq02, status: not under maintenance
+
+[1mAlarms[0m
+
+(none)
+
+[1mNetwork Partitions[0m
+
+(none)
+
+[1mListeners[0m
+
+Node: rabbit@rmq01, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@rmq01, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@rmq01, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+Node: rabbit@rmq02, interface: [::], port: 15672, protocol: http, purpose: HTTP API
+Node: rabbit@rmq02, interface: [::], port: 25672, protocol: clustering, purpose: inter-node and CLI tool communication
+Node: rabbit@rmq02, interface: [::], port: 5672, protocol: amqp, purpose: AMQP 0-9-1 and AMQP 1.0
+
+[1mFeature flags[0m
+
+Flag: classic_mirrored_queue_version, state: enabled
+Flag: classic_queue_type_delivery_support, state: enabled
+Flag: direct_exchange_routing_v2, state: enabled
+Flag: drop_unroutable_metric, state: enabled
+Flag: empty_basic_get_metric, state: enabled
+Flag: feature_flags_v2, state: enabled
+Flag: implicit_default_bindings, state: enabled
+Flag: listener_records_in_ets, state: enabled
+Flag: maintenance_mode_status, state: enabled
+Flag: quorum_queue, state: enabled
+Flag: restart_streams, state: enabled
+Flag: stream_queue, state: enabled
+Flag: stream_sac_coordinator_unblock_group, state: enabled
+Flag: stream_single_active_consumer, state: enabled
+Flag: tracking_records_in_ets, state: enabled
+Flag: user_limits, state: enabled
+Flag: virtual_host_metadata, state: enabled
+
+
+=== TASK 3: producer.py & rabbitmqadmin get queue='hello' ===
+$ python3 producer.py --host 89.169.140.84 --queue hello --message 'Hello HA Cluster!' --count 3
+ [x] Sent 'Hello HA Cluster! #1' to 89.169.140.84 queue='hello'
+ [x] Sent 'Hello HA Cluster! #2' to 89.169.140.84 queue='hello'
+ [x] Sent 'Hello HA Cluster! #3' to 89.169.140.84 queue='hello'
+
+ubuntu@rmq01:~$ rabbitmqadmin get queue='hello'
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+| routing_key | exchange | message_count |       payload        | payload_bytes | payload_encoding | redelivered |
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+| hello       |          | 2             | Hello HA Cluster! #1 | 20            | string           | False       |
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+
+ubuntu@rmq02:~$ rabbitmqadmin get queue='hello'
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+| routing_key | exchange | message_count |       payload        | payload_bytes | payload_encoding | redelivered |
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+| hello       |          | 2             | Hello HA Cluster! #1 | 20            | string           | True        |
++-------------+----------+---------------+----------------------+---------------+------------------+-------------+
+
+
+=== TASK 3: Failover (stop rmq01 -> consume from rmq02) ===
+ubuntu@rmq01:~$ sudo systemctl stop rabbitmq-server && systemctl is-active rabbitmq-server || true
+inactive
+
+ubuntu@rmq02:~$ sudo rabbitmqctl list_queues name messages policy
+Timeout: 60.0 seconds ...
+Listing queues for vhost / ...
+name	messages	policy
+hello	3	ha-all
+
+$ python3 consumer.py --host 81.26.186.23 --queue hello --max-messages 1
+ [*] Waiting for messages on 81.26.186.23 queue='hello'. To exit press CTRL+C
+ [x] Received b'Hello HA Cluster! #1' from 81.26.186.23 (queue='hello')
+

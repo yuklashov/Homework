@@ -1,0 +1,129 @@
+---
+- name: Install and configure RabbitMQ HA cluster on any number of nodes
+  hosts: rabbitmq_cluster
+  become: true
+  vars:
+    rmq_primary_host: "{{ groups['rabbitmq_cluster'][0] }}"
+    rmq_erlang_cookie: "{{ lookup('env', 'RMQ_ERLANG_COOKIE') | default('SYS62CHANGEMECOOKIE', true) }}"
+    rmq_admin_user: "{{ lookup('env', 'RMQ_USER') | default('rmqadmin', true) }}"
+    rmq_admin_password: "{{ lookup('env', 'RMQ_PASS') | mandatory }}"
+    rmq_ha_policy_name: "ha-all"
+    rmq_ha_policy_pattern: ""
+    rmq_ha_policy_definition: '{"ha-mode":"all","ha-sync-mode":"automatic"}'
+
+  tasks:
+    - name: Set system hostname matching inventory name
+      ansible.builtin.hostname:
+        name: "{{ inventory_hostname }}"
+
+    - name: Ensure all cluster nodes are present in /etc/hosts
+      ansible.builtin.lineinfile:
+        path: /etc/hosts
+        regexp: "\\s{{ item }}$"
+        line: "{{ hostvars[item].private_ip | default(hostvars[item].ansible_host) }} {{ item }}"
+        state: present
+      loop: "{{ groups['rabbitmq_cluster'] }}"
+
+    - name: Install RabbitMQ server and curl
+      ansible.builtin.apt:
+        name:
+          - rabbitmq-server
+          - curl
+          - python3
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+
+    - name: Check current Erlang cookie
+      ansible.builtin.slurp:
+        src: /var/lib/rabbitmq/.erlang.cookie
+      register: current_cookie
+      ignore_errors: true
+
+    - name: Stop rabbitmq-server before replacing Erlang cookie
+      ansible.builtin.systemd:
+        name: rabbitmq-server
+        state: stopped
+      when: current_cookie is failed or (current_cookie.content | b64decode | trim) != rmq_erlang_cookie
+
+    - name: Deploy shared Erlang cookie across all cluster nodes
+      ansible.builtin.copy:
+        content: "{{ rmq_erlang_cookie }}"
+        dest: /var/lib/rabbitmq/.erlang.cookie
+        owner: rabbitmq
+        group: rabbitmq
+        mode: "0400"
+      register: cookie_updated
+
+    - name: Start and enable rabbitmq-server
+      ansible.builtin.systemd:
+        name: rabbitmq-server
+        state: started
+        enabled: true
+
+    - name: Enable rabbitmq_management plugin
+      ansible.builtin.command: rabbitmq-plugins enable rabbitmq_management
+      register: plugin_res
+      changed_when: "'The following plugins have been configured' in plugin_res.stdout or 'already enabled' not in plugin_res.stdout"
+
+    - name: Wait for RabbitMQ Management HTTP port 15672
+      ansible.builtin.wait_for:
+        port: 15672
+        host: 127.0.0.1
+        timeout: 60
+
+    - name: Install rabbitmqadmin CLI from local management plugin
+      ansible.builtin.get_url:
+        url: "http://127.0.0.1:15672/cli/rabbitmqadmin"
+        dest: /usr/local/bin/rabbitmqadmin
+        mode: "0755"
+
+    - name: Join secondary nodes to primary RabbitMQ node
+      when: inventory_hostname != rmq_primary_host
+      block:
+        - name: Read current cluster status
+          ansible.builtin.command: rabbitmqctl cluster_status
+          register: rmq_status
+          changed_when: false
+
+        - name: Join cluster rabbit@{{ rmq_primary_host }}
+          ansible.builtin.shell: |
+            set -e
+            rabbitmqctl stop_app
+            rabbitmqctl reset
+            rabbitmqctl join_cluster "rabbit@{{ rmq_primary_host }}"
+            rabbitmqctl start_app
+          args:
+            executable: /bin/bash
+          when: "'rabbit@' + rmq_primary_host not in rmq_status.stdout"
+
+    - name: Configure administrator user and ha-all policy on primary node
+      when: inventory_hostname == rmq_primary_host
+      run_once: true
+      block:
+        - name: Check existing RabbitMQ users
+          ansible.builtin.command: rabbitmqctl list_users --quiet
+          register: rmq_users
+          changed_when: false
+
+        - name: Create admin user if absent
+          ansible.builtin.command: >
+            rabbitmqctl add_user {{ rmq_admin_user }} {{ rmq_admin_password }}
+          when: rmq_admin_user not in rmq_users.stdout
+          no_log: true
+
+        - name: Grant administrator tag to admin user
+          ansible.builtin.command: >
+            rabbitmqctl set_user_tags {{ rmq_admin_user }} administrator
+          changed_when: false
+
+        - name: Grant full vhost permissions to admin user
+          ansible.builtin.command: >
+            rabbitmqctl set_permissions -p / {{ rmq_admin_user }} ".*" ".*" ".*"
+          changed_when: false
+
+        - name: Create HA policy ha-all for all queues
+          ansible.builtin.command: >
+            rabbitmqctl set_policy {{ rmq_ha_policy_name }} "{{ rmq_ha_policy_pattern }}"
+            '{{ rmq_ha_policy_definition }}' --apply-to queues
+          changed_when: false

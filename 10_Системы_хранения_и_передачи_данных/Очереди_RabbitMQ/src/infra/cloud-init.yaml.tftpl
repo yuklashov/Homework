@@ -1,0 +1,47 @@
+#cloud-config
+hostname: ${vm_name}
+manage_etc_hosts: false
+
+users:
+  - name: ubuntu
+    groups: sudo
+    shell: /bin/bash
+    sudo: "ALL=(ALL) NOPASSWD:ALL"
+    ssh_authorized_keys:
+      - ${ssh_public_key}
+
+write_files:
+  - path: /etc/systemd/system/netology-lab-poweroff.service
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Safety auto-poweroff for Netology RabbitMQ lab VM
+
+      [Service]
+      Type=oneshot
+      ExecStart=/sbin/poweroff
+
+  - path: /etc/systemd/system/netology-lab-poweroff.timer
+    permissions: "0644"
+    content: |
+      [Unit]
+      Description=Poweroff Netology RabbitMQ lab VM 4 hours after boot
+
+      [Timer]
+      OnBootSec=4h
+      Unit=netology-lab-poweroff.service
+
+      [Install]
+      WantedBy=timers.target
+
+runcmd:
+  - hostnamectl set-hostname ${vm_name}
+  - systemctl daemon-reload
+  - systemctl enable --now netology-lab-poweroff.timer
+  - |
+    {
+      echo "=== NETOLOGY-DIAG (${vm_name}) READY ==="
+      hostname
+      ip -4 -brief addr
+      systemctl is-active ssh || systemctl is-active sshd || true
+    } > /dev/ttyS0 || true
